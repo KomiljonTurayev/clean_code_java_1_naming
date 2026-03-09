@@ -1,19 +1,18 @@
 package com.epam.engx.cleancode.naming.task5.predicates;
 
-
 import com.epam.engx.cleancode.naming.task5.thirdpartyjar.Predicate;
 
-public class FileExtPred implements Predicate<String> {
+public class FileExtPredicate implements Predicate<String> {
 
-    private String[] extns;
+    private final String[] extensions;
 
-    public FileExtPred(String[] extns) {
-        this.extns = extns;
+    public FileExtPredicate(String[] extensions) {
+        this.extensions = extensions;
     }
 
     @Override
     public boolean test(String fileName) {
-        for (String extension : extns) {
+        for (String extension : extensions) {
             if (fileName.toLowerCase().endsWith(extension)) {
                 return true;
             }

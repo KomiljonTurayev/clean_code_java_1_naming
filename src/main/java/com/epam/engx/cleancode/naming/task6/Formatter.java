@@ -10,16 +10,13 @@ public class Formatter {
 
     public String formatKeyValue(String key, String value) {
         String content = key + UNDERSCORE + value;
-        String minuses = repeat(MINUS, content.length());
+        String minuses = repeat(content.length());
         return PLUS +  minuses + PLUS + "\n"
                 + PIPE + content + PIPE + "\n"
                 + PLUS + minuses + PLUS + "\n";
     }
 
-    private String repeat(String symbol, int times) {
-        String result = "";
-        for (int i = 0; i < times; i++)
-            result += symbol;
-        return result;
+    private String repeat(int times) {
+        return Formatter.MINUS.repeat(Math.max(0, times));
     }
 }
